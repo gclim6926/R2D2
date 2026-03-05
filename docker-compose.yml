@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./backend/data:/app/backend/data
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-r2d2-dev-secret-key}
+    restart: unless-stopped
